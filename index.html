@@ -106,9 +106,9 @@ tr.cur td{background:#FFF7ED}
     <h2><span>⏱️</span>Complexité théorique</h2>
     <div class="cx">O(V²)</div>
     <p>Le compteur <b>Opérations</b> additionne deux choses :</p>
-    <ul class="ops"><li><b>Tri par degré</b> : une opération par comparaison entre deux sommets (tri par insertion, au plus V(V−1)/2).</li><li><b>Coloration</b> : pour chaque couleur, chaque sommet non colorié vérifie ses voisins un par un, jusqu’à en trouver un déjà de cette couleur (au moins 1 vérification).</li></ul>
+    <ul class="ops"><li><b>Tri des sommets par degré décroissant</b> : une opération par comparaison entre deux sommets. La complexité du tri est O(V log V) dans le cas général.</li><li><b>Coloration</b> : pour chaque couleur, chaque sommet non colorié vérifie les sommets de la classe en construction, jusqu’à en trouver un qui lui est adjacent (au moins 1 vérification).</li></ul>
     <div class="split"><div><span>Tri</span><b id="oSort">0</b></div><div><span>Coloration</span><b id="oCol">0</b></div><div><span>Total</span><b id="oTot">0</b> <em id="oRat"></em></div></div>
-    <p class="note"><b>Pourquoi O(V²) ?</b> Le tri coûte au plus V²/2 comparaisons. Dans la version théorique (matrice d’adjacence), un sommet n’est comparé qu’aux sommets de la couleur en construction ; ces groupes étant disjoints, cela fait au plus V comparaisons par sommet, donc V² au total. Le compteur mesure l’exécution réelle : il donne l’ordre de grandeur, pas une limite stricte. Ici V² = <b id="v2">0</b>.</p>
+    <p class="note"><b>Pourquoi O(V²) ?</b> Le tri coûte O(V log V), ce qui reste inférieur à V². Dans la version théorique (matrice d’adjacence), un sommet n’est comparé qu’aux sommets de la couleur en construction ; ces groupes étant disjoints, cela fait au plus V comparaisons par sommet, donc V² au total. Le compteur mesure l’exécution réelle : il donne l’ordre de grandeur, pas une limite stricte. Ici V² = <b id="v2">0</b>.</p>
   </div>
   <div class="card">
     <h2><span>📈</span>Calcul &amp; statistiques en direct</h2>

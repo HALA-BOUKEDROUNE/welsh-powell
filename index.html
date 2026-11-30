@@ -72,7 +72,7 @@ tr.cur td{background:#FFF7ED}
 <header>
   <div class="logo" aria-hidden="true">🎨</div>
   <div><h1>Algorithme de Welsh-Powell</h1><p>Colorier un graphe : deux sommets reliés n’ont jamais la même couleur.</p></div>
-  <div class="badge">Problème NP-Difficile • Heuristique Gloutonne O(V²)</div>
+  <div class="badge">Problème NP-Complet • Heuristique Gloutonne O(V²)</div>
 </header>
 <main>
 <section class="col" aria-label="Visualisation">
@@ -194,7 +194,7 @@ function renderGraph(){
     g+='<g data-i="'+i+'">'+ring+'<circle cx="'+x+'" cy="'+y+'" r="28" fill="'+(c>=0?COL[c]:"#FFFFFF")+'" stroke="'+(c>=0?COL[c]:"#334155")+'" stroke-width="4" filter="url(#sh)"/><circle cx="'+x+'" cy="'+y+'" r="26" fill="url(#shine)"/><text x="'+x+'" y="'+(y+8)+'" text-anchor="middle" font-size="24" font-weight="800" fill="'+(c>=0?"#fff":"#0F172A")+'" pointer-events="none">'+LET[i]+'</text><text x="'+x+'" y="'+(y+52)+'" text-anchor="middle" font-size="14" font-weight="700" fill="#475569" stroke="#fff" stroke-width="4" paint-order="stroke" pointer-events="none">d='+deg[i]+"</text></g>"}
   $("gE").innerHTML=e;$("gN").innerHTML=g;
   const h=$("hint");h.className=linkMode?"on":"";
-  h.textContent=linkMode?(first<0?"🔗 Mode Relier actif : cliquez un 1er sommet":"🔗 "+LET[first]+" choisi : cliquez le 2e sommet (déjà relié = suppression)"):"Glissez les sommets pour les déplacer";
+  h.textContent=linkMode?(first<0?"🔗 Mode Relier actif : cliquez un 1er sommet":"🔗 "+LET[first]+" choisi : cliquez le 2e sommet (déjà relié = suppression)"):"";h.style.display=linkMode?"block":"none";
 }
 function renderPanel(){
   const s=lastS,c=s&&s.c!==undefined?COL[s.c]:(s&&s.t==="end"?"#059669":"#1D4ED8");
